@@ -1,0 +1,20 @@
+services:
+  # Dienst für die PostgreSQL-Datenbank
+  postgres-db:
+    image: postgres:15
+    container_name: postgres-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Exponiert den Standard-PostgreSQL-Port auf dem Host
+      - "5432:5432"
+    volumes:
+      # Erstellt ein persistentes Volume, um die Daten zu speichern
+      - pgdata:/var/lib/postgresql/data
+      # Mountet die SQL-Dateien zum automatischen Laden
+      - ../../src/db/:/docker-entrypoint-initdb.d/
+
+volumes:
+  # Definiert das Volume, das von der Datenbank verwendet wird
+  pgdata:

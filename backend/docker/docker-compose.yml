@@ -13,7 +13,9 @@ services:
       - '5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ../src/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - ../src/db/schema.sql:/docker-entrypoint-initdb.d/01schema.sql
+      - ../src/db/mock-up.sql:/docker-entrypoint-initdb.d/02mock-up.sql
+
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
